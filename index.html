@@ -72,6 +72,12 @@ ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px;font-s
 .orb{width:140px;height:140px;border-radius:50%;background:var(--band);color:#fff;display:grid;place-items:center;text-align:center;font-weight:800;font-size:18px;transform:scale(.7);transition:transform 4s ease-in-out}
 .orb small{display:block;font-size:13px;font-weight:600;opacity:.85}
 @media (prefers-reduced-motion:reduce){.orb{transition:none}}
+.mode{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;margin:14px 0 6px}
+.mode button{flex:1;min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:15px}
+.mode button[aria-pressed=true]{background:var(--band);color:var(--band-ink)}
+.loose{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--band);border-radius:12px;padding:12px 14px;font-size:14.5px;margin-bottom:8px}
+.loose ul{margin:6px 0 0;padding-left:20px}
+.jc{border:1px dashed var(--band);border-radius:10px;padding:9px 12px;font-size:14px}
 .panel{border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
 .panel ul{margin:8px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px;font-size:15px}
 footer{color:var(--muted);font-size:13px;margin-top:24px}
@@ -116,6 +122,19 @@ footer{color:var(--muted);font-size:13px;margin-top:24px}
       <div class="tip"><b>Skip during an episode:</b> hard neck stretching, Wim Hof-style breathing, forcing deep breaths. If it keeps happening at the same times (desk, driving, waking), jot it down for Elizabeth and your sleep doctor.</div>
     </div>
   </details>
+  <div class="mode" role="group" aria-label="Routine">
+    <button type="button" data-mode="full">Full routine</button>
+    <button type="button" data-mode="loose">Loose jaw</button>
+  </div>
+  <div class="loose" id="looseNote" hidden>
+    <b>Loose-jaw week.</b> If you feel your jaw clench during the exercises, your jaw is helping your tongue, and more reps would just train the clench. For now the goal is a loose jaw, not more reps.
+    <ul>
+      <li>About <b>30% effort</b>: light suction, never pressing.</li>
+      <li>Exhale through the effort. If you notice clenching, stop, reset, and do a smaller version.</li>
+      <li><b>Paused for now:</b> <span id="pausedList"></span>. Add them back <b>one at a time</b>, only once the jaw stays loose for a few days.</li>
+      <li>Ask Bernalea or Emily to watch a few reps. Jaw pain, locking or trouble opening: stop and see a dentist or orofacial pain specialist.</li>
+    </ul>
+  </div>
   <section id="list"></section>
 
   <section class="panel">
@@ -215,10 +234,15 @@ const EX=[
    vids:[["Platysma release for cranky necks",YT("4A0LE72roPs")]],timer:60}
  ]}
 ];
-const ALL=EX.flatMap(s=>s.items);
+const LOOSE=["hum","brushAM","jaw","rest","brushPM","platysma"];
+const JC='<div class="jc"><b>Jaw check first:</b> let your jaw hang, breathe out slowly, then close your lips with your teeth apart. Rest your fingertips on your cheeks by your back teeth. If the muscle bulges at any point, stop, reset and go smaller.</div>';
+const ALLX=EX.flatMap(s=>s.items);
 const KEY="myo-daily-v1";
 let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 st.done=st.done||{};
+const isLoose=()=>st.mode==="loose";
+const VIS=()=>EX.map(s=>({...s,items:s.items.filter(x=>!isLoose()||LOOSE.includes(x.id))})).filter(s=>s.items.length);
+let ALL=ALLX;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const dk=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const today=dk(new Date());
@@ -227,10 +251,15 @@ const week=id=>{let n=0;for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getD
 const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 const list=document.getElementById("list");
 function render(){
-  list.innerHTML=EX.map(s=>`<h2>${s.sec}</h2><p class="sub">${s.sub}</p>`+s.items.map(x=>{const on=isDone(x.id);return `
+  ALL=VIS().flatMap(s=>s.items);
+  document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String((b.dataset.mode==="loose")===isLoose())));
+  document.getElementById("looseNote").hidden=!isLoose();
+  document.getElementById("pausedList").textContent=ALLX.filter(x=>!LOOSE.includes(x.id)).map(x=>x.name.replace(/\s*\(.*\)/,"")).filter(n=>!/round 2/.test(n)).join(", ");
+  list.innerHTML=VIS().map(s=>`<h2>${s.sec}</h2><p class="sub">${s.sub}</p>`+s.items.map(x=>{const on=isDone(x.id);return `
   <article class="card${on?" on":""}">
     <div class="top"><div><h3>${x.name}</h3><div class="from">${x.from}</div></div><span class="dose">${x.dose}</span></div>
     <p class="why">${x.why}</p>
+    ${isLoose()?JC:""}
     <ol>${x.steps.map(t=>`<li>${t}</li>`).join("")}</ol>
     ${x.tip?`<div class="tip">${x.tip}</div>`:""}
     ${(x.vids.find(v=>v[1].includes("watch?v="))||[])[1]?`<div class="vid"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${x.vids.find(v=>v[1].includes("watch?v="))[1].split("v=")[1]}?rel=0&playsinline=1" title="Demo video" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:""}${x.vids.length?`<div class="vids">${x.vids.map(v=>`<a href="${v[1]}" target="_blank" rel="noopener">${v[0]}</a>`).join("")}</div>`:""}
@@ -261,6 +290,7 @@ list.addEventListener("click",e=>{
       if(left<=0){clearInterval(timers[id]);delete timers[id];beep();el.textContent="Done";el.classList.remove("run");t.textContent="Start again"}},250);
   }
 });
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{st.mode=b.dataset.mode;save();Object.keys(timers).forEach(k=>{clearInterval(timers[k]);delete timers[k]});render()}));
 addEventListener("claude:export",e=>e.detail.setRows("#list",ALL.map(x=>({Exercise:x.name,Dose:x.dose,From:x.from,Steps:x.steps.join(" ").replace(/<[^>]+>/g,""),Videos:x.vids.map(v=>v[0]+": "+v[1]).join(" | "),"Done today":isDone(x.id)?"yes":"no"}))));
 
 const orb=document.getElementById("orb"),pb=document.getElementById("paceBtn");let pt=null;
