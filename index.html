@@ -70,12 +70,12 @@ footer{color:var(--muted);font-size:13px;margin-top:24px}
 <body>
 <header><div class="wrap">
   <h1>Myo daily</h1>
-  <p>About 25 minutes a day, built from Bernalea's (Elite Myofunctional) and Emily and Catherine's (Integrative Myo) programs. The goal is a relaxed jaw, neck and shoulders.</p>
+  <p>About 25 minutes a day, built from Bernalea's (Elite Myofunctional) and Emily and Catherine's (Integrative Myo) programs and refined on Dec 21 from the research review. The goal is a relaxed jaw, neck and shoulders.</p>
   <div class="cue" aria-label="Resting posture">
-    <div>Tongue up<span>whole tongue on the palate</span></div>
+    <div>Tongue lightly up<span>suction, not pressure</span></div>
     <div>Lips closed<span>soft, not pressed</span></div>
     <div>Nose breathing<span>slow, low, quiet</span></div>
-    <div>Teeth apart<span>2–3 mm gap</span></div>
+    <div>Collarbones wide<span>not pushed down</span></div>
   </div>
 </div></header>
 
@@ -89,19 +89,25 @@ footer{color:var(--muted);font-size:13px;margin-top:24px}
   <section id="list"></section>
 
   <section class="panel">
-    <h2 style="margin-top:0">Ask Elizabeth or your doctor first</h2>
-    <p class="sub">These were on Bernalea's list. Your MRI shows narrowing on the right at C5–C6, so get an OK before adding them back.</p>
+    <h2 style="margin-top:0">Don't do these</h2>
     <ul>
-      <li><b>Guppy pose</b> (neck hanging back off the bed edge): puts the neck in sustained extension.</li>
-      <li><b>Supermans / tummy time:</b> loads the neck extensors.</li>
-      <li><b>Foam roller lie-down:</b> probably gentle, but it's still positional load on the neck.</li>
-      <li><b>Wim Hof breathing:</b> forceful breathing with breath holds.</li>
-      <li><b>Under-neck massage</b> (Catherine, May 29): likely fine if gentle. Check before making it daily.</li>
+      <li><b>Guppy pose</b> (neck hanging back off the bed). Neck extension narrows the space your right C6 nerve exits through, which is already severely narrowed.</li>
+      <li><b>Wim Hof breathing.</b> Fast upper-chest breathing works the scalenes and SCM, the opposite of the goal, and breath holds risk fainting. Use the hum breathing instead.</li>
+      <li><b>Overnight mouth tape.</b> Not with right-side nasal congestion and sleep apnea. Short daytime practice only, with both nostrils clear.</li>
+    </ul>
+  </section>
+  <section class="panel">
+    <h2 style="margin-top:0">Ask first</h2>
+    <ul>
+      <li><b>Supermans:</b> only with your head neutral and eyes on the floor. Check with Elizabeth.</li>
+      <li><b>Foam roller lie-down:</b> keep your head supported. Check with Elizabeth.</li>
+      <li><b>Correct-swallow drills:</b> worth adding for your swallow pattern. Ask your myo therapist to show you.</li>
+      <li><b>Tongue-tie release:</b> the usual advice is 2–3 months of steady myo first, then reassess.</li>
     </ul>
   </section>
   <section class="panel">
     <h2 style="margin-top:0">Left out on purpose</h2>
-    <p class="sub" style="margin:0">K sounds, pencil push-ups and clock eye movements. They target speech and eye coordination, not your clenching, jaw or neck tension.</p>
+    <p class="sub" style="margin:0">K sounds, pencil push-ups and clock eye movements. They target speech and eye coordination, not your clenching, jaw or neck tension. The neck and shoulder exercises stay in your Shoulder HEP app.</p>
   </section>
   <footer>Your checkmarks are saved on this device only. The first video plays here; other links open YouTube. They aren't from your therapists, so their doses and cues come first. Stop any exercise that brings on tingling, dizziness or sharp pain.</footer>
 </div></main>
@@ -111,60 +117,65 @@ footer{color:var(--muted);font-size:13px;margin-top:24px}
 const YT=id=>"https://www.youtube.com/watch?v="+id;
 const YS=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
 const EX=[
- {sec:"Morning",sub:"About 8 minutes, before your day speeds up.",items:[
-  {id:"hum",name:"Belly breathing with a hum",dose:"10–12 breaths",from:"Integrative Myo · Mar 16",
-   why:"Turns down tension before you start. The hum lengthens the exhale and tells your neck muscles they can let go.",
-   steps:["Lie on your back or sit tall. One hand on your chest, one on your belly.","Tongue up, lips closed. Breathe in slowly through your nose so the belly hand rises and the chest hand barely moves.","Exhale through your nose while humming with your lips closed, slow and steady, until you run out of air without pushing.","Let the next breath come in on its own. Shoulders stay heavy the whole time."],
-   tip:"If your shoulders rise as you breathe in, make the breath smaller.",
-   vids:[["Humming with exhalation",YT("UK-9ItW5g4s")],["Diaphragmatic breathing",YT("t8ESdFZCURY")]],timer:0},
-  {id:"brushAM",name:"Tongue and palate brush",dose:"5 strokes",from:"Integrative Myo · Mar 16",
-   why:"Wakes up sensation on your tongue and the roof of your mouth, so your tongue can find its resting spot more easily.",
+ {sec:"Morning",sub:"About 10 minutes. Breathing first, then tongue work.",items:[
+  {id:"hum",name:"Nasal hum breathing",dose:"2 × 5 slow breaths",from:"Integrative Myo · Mar 16 · refined 12/21",
+   why:"Slow nose breathing from the diaphragm takes the load off your scalenes, SCM and upper traps, which are the muscles your 2025 PT eval found overworking. It's the likely reason tongue up and nose breathing relaxed your neck on 12/20.",
+   steps:["Lie on your back with your feet up on a chair or flat on a wall, knees and hips at about 90°.","Tongue lightly up, lips closed, teeth apart. One hand on your belly.","Breathe in through your nose for about 4 seconds so your belly and lower ribs widen, not your chest.","Hum with your lips closed on a long, slow exhale of about 6–8 seconds. Let your ribs drop down and in.","Aim for roughly 5–6 breaths a minute. Rest, then do a second set of 5."],
+   tip:"If your shoulders or neck lift as you breathe in, make the breath smaller and slower.",
+   vids:[["Humming with exhalation",YT("UK-9ItW5g4s")],["Diaphragmatic breathing",YT("t8ESdFZCURY")]],timer:120},
+  {id:"brushAM",name:"Tongue and palate brush",dose:"5 strokes each",from:"Integrative Myo · Mar 16",
+   why:"Wakes up sensation on your tongue and the roof of your mouth, so your tongue finds its resting spot more easily. This is part of the protocols used in the sleep apnea studies.",
    steps:["Use a soft, clean toothbrush.","Brush the roof of your mouth from just behind your front teeth back toward the soft palate, 5 slow strokes.","Brush the top of your tongue from back to front, 5 strokes, staying gentle near the back."],
    vids:[["Search: myofunctional palate brushing",YS("myofunctional therapy palate tongue brushing sensory")]],timer:0},
   {id:"click",name:"Slow clicks (suction and drop)",dose:"1 minute",from:"Bernalea · Aug 27",
-   why:"Trains the whole tongue, not just the tip, to lift and stay flat on the palate. That's the posture that relaxed your neck on 12/20.",
-   steps:["Sit tall, both feet on the floor, shoulders relaxed. Look in a mirror.","Put the tip at the spot (just behind your top front teeth), then suck the whole tongue up flat against the roof of your mouth.","Hold the suction 3–5 seconds. You should see the strip under your tongue stretch.","Open your mouth and let it drop with a loud, slow click. Repeat for the full minute.","Bernalea had you do these with the bite block on the side. Use it if you have it."],
-   tip:"<b>Keep your neck out of it.</b> If your chin juts or your shoulders lift, slow down.",
+   why:"A core palate-lift exercise from the sleep apnea trials. It trains the whole tongue, not just the tip, to rise and lie flat on the palate.",
+   steps:["Sit tall, both feet on the floor, shoulders relaxed. Look in a mirror.","Put the tip at the spot (just behind your top front teeth), then suck the whole tongue up flat against the roof of your mouth.","Hold the suction 3–5 seconds. You should see the strip under your tongue stretch.","Open your mouth and let it drop with a slow click. Repeat for the full minute. Use the bite block on the side if you have it."],
+   tip:"<b>Suction, not force.</b> Pressing the tongue hard raises jaw-muscle activity. If your jaw, chin or shoulders tighten, ease off.",
    vids:[["Tongue clicks",YT("Ju_vNAziS78")],["Click and stick (short)",YT("mspwJiFxP8E")]],timer:60},
-  {id:"carpet",name:"Tongue carpet",dose:"20 × 10-sec hold",from:"Bernalea · Sep 17",
-   why:"The opposite move to the clicks: it teaches the tongue to flatten and relax on purpose. It stretches the underside and helps with a pulled-back resting tongue.",
-   steps:["Put the tip of your tongue against the inside of your bottom front teeth.","Press the underside of your tongue flat against the floor of your mouth, like laying a carpet.","Hold 10 seconds with your jaw relaxed, then release. Repeat 20 times.","Do this round in the morning and again in the evening."],
-   vids:[["Search: tongue carpet exercise",YS("myofunctional tongue carpet exercise")]],timer:10}
+  {id:"carpet",name:"Tongue carpet",dose:"10 × 10-sec hold",from:"Bernalea · Sep 17 · split AM/PM 12/21",
+   why:"The opposite move to the clicks: it teaches the tongue to flatten and let go on purpose, and it stretches the underside where the tie is.",
+   steps:["Put the tip of your tongue against the inside of your bottom front teeth.","Press the underside of your tongue gently flat against the floor of your mouth, like laying a carpet.","Hold 10 seconds with your jaw relaxed, then release. Repeat 10 times.","You'll do another 10 this evening (20 total, as Bernalea prescribed)."],
+   vids:[["Search: tongue carpet exercise",YS("myofunctional tongue carpet exercise")]],timer:10},
+  {id:"jaw",name:"Controlled jaw opening",dose:"6 reps",from:"New 12/21 · ask your myo therapist",
+   why:"Slow, straight-line jaw movement has the best evidence of the jaw exercises for TMD. It retrains the right side, which your evaluation found overdeveloped, to stop pulling.",
+   steps:["Sit tall facing a mirror. Put your tongue tip lightly on the spot behind your top front teeth.","Keeping your tongue there, open your mouth slowly only as far as you can without your tongue leaving the spot.","Watch your chin: it should move straight down, not drift to the right. Close slowly.","Do 6 slow reps. If you can, repeat a few times during the day."],
+   tip:"No clicking or forcing. If your jaw pops or deviates, make the opening smaller.",
+   vids:[["Search: Rocabado 6x6 tongue on palate jaw opening",YS("Rocabado 6x6 tongue on palate controlled jaw opening TMJ")]],timer:0}
  ]},
- {sec:"During the day",sub:"Short bursts. Pair them with things you already do.",items:[
-  {id:"rest",name:"Resting posture check",dose:"Every time you notice",from:"Your 12/20 self-test · both therapists",
-   why:"This is the cheapest win on the list. Tongue up, lips closed and nose breathing noticeably relaxed your traps and neck.",
-   steps:["Notice your right shoulder creeping up, or your teeth touching.","Reset: whole tongue up on the palate, lips softly closed, teeth 2–3 mm apart.","Take 3 slow nose breaths into your belly and let your shoulders drop.","Tap Done once you've done at least one deliberate check today."],
-   tip:"A cue helps: every time you unlock your phone, sit at a red light, or finish a call.",
+ {sec:"During the day",sub:"Short bursts tied to things you already do.",items:[
+  {id:"rest",name:"Resting posture check",dose:"Many times a day",from:"Your 12/20 self-test · refined 12/21",
+   why:"The most valuable item on the list. Random reminders are the best-supported way to catch daytime clenching, and your jaw bracing and shoulder bracing seem to go together.",
+   steps:["Set a few random phone reminders, or use your phone unlocks, red lights and doorways as cues.","Ask: Are my teeth touching? Is my jaw braced? Is my right shoulder up?","Reset: lips closed, teeth apart, tongue <b>lightly</b> up, jaw soft.","Let your collarbones go long and wide and your armpit feel heavy. Don't push the shoulder down.","Take 3 slow nose breaths. Tap Done once you've done at least a few real checks today."],
+   tip:"<b>Wide, not down.</b> Your 2025 PT eval found the right shoulder blade already sitting low. Forcing it down and back can add nerve tension and bracing.",
    vids:[["What is proper tongue posture",YT("auwcOsK6808")],["Tongue to spot (short)",YT("4K4iv32ZaRA")]],timer:0},
-  {id:"smile",name:"Single-sided smiles",dose:"2 min",from:"Bernalea · Oct 8",
-   why:"Your evaluation found an overworked right masseter and facial asymmetry. This trains the midface on each side to work on its own, without the neck.",
-   steps:["Start with your face relaxed in front of a mirror.","Lift one cheek as if smiling with only that side of your face. The smile line should go up toward your eye, not down.","Hold 3–10 seconds, relax, then switch sides.","Keep going until the timer ends. Smile with the cheek, not the neck: your neck cords shouldn't pop out."],
-   vids:[["Search: single-sided smile exercise",YS("single sided smile exercise myofunctional facial asymmetry")]],timer:120},
+  {id:"smile",name:"Single-sided smiles",dose:"1–2 min",from:"Bernalea · Oct 8",
+   why:"Trains each side of your midface to work on its own, without your neck helping, for the facial asymmetry and the overworked right side.",
+   steps:["Start with your face relaxed in front of a mirror.","Lift one cheek as if smiling with only that side of your face. The smile line should go up toward your eye.","Hold 3–10 seconds, relax, then switch sides.","Keep going until the timer ends. Your neck cords shouldn't pop out."],
+   vids:[["Search: single-sided smile exercise",YS("single sided smile exercise myofunctional facial asymmetry")]],timer:90},
   {id:"puff",name:"Cheek puffs (air trap)",dose:"5 × 10 sec",from:"Bernalea · Sep 17",
    why:"Builds lip seal and cheek tone so your mouth stays closed at rest without effort.",
-   steps:["Close your lips gently.","Puff air into your mouth so both cheeks and lips fill out.","Hold for a count of 10 while breathing through your nose. Relax. Repeat 5 times.","Do another round later in the day."],
+   steps:["Close your lips gently.","Puff air into your mouth so both cheeks and lips fill out.","Hold for a count of 10 while breathing through your nose. Relax. Repeat 5 times."],
    vids:[["Cheek puffs exercise",YT("jhtu59OGrvQ")]],timer:10}
  ]},
- {sec:"Evening",sub:"About 15 minutes. Easiest paired with TV.",items:[
-  {id:"elastic",name:"Elastic hold or Munchee",dose:"10–15 min",from:"Bernalea · Oct 8 · Integrative Myo · Apr 29",
-   why:"Long, easy practice of the resting posture so it becomes automatic.",
-   steps:["<b>Elastic:</b> put a small orthodontic elastic on the tip of your tongue and lift it to the spot behind your top front teeth. Hold it there.","Let your teeth rest lightly together (or 2–3 mm apart, as Bernalea cued on Sep 17), close your lips, and breathe through your nose.","<b>Or the Munchee:</b> put it in with your tongue tip on the tab, lips closed, nose breathing.","Optional: add mouth tape over closed lips (Catherine's suggestion), or try 4-7-8 breathing with the Munchee."],
+ {sec:"Evening",sub:"About 10 minutes. Easiest paired with TV.",items:[
+  {id:"elastic",name:"Elastic hold or Munchee",dose:"About 5 min",from:"Bernalea · Oct 8 · shortened 12/21",
+   why:"Easy practice of the resting posture. Cut to about 5 minutes: there's little published evidence for chewing devices, and they may add load to your already overworked right masseter. Ask your myo therapist whether 5 is enough.",
+   steps:["<b>Elastic:</b> put a small orthodontic elastic on the tip of your tongue and lift it to the spot behind your top front teeth. Hold it there.","Teeth slightly apart, lips closed, breathe through your nose.","<b>Or the Munchee:</b> tongue tip on the tab, lips closed, nose breathing. Don't chew hard.","Mouth tape is OK here only if both nostrils breathe freely. Never tape overnight."],
    tip:"If the elastic falls, your tongue tip dropped. Reset it and keep going.",
-   vids:[["Elastic hold",YT("8-cbbP9vCcc")],["Putting the Myo Munchee in",YT("HqV9QVRAL9U")],["How to use a Myo Munchee",YT("s6Y7DpYX0b0")]],timer:600},
-  {id:"platysma",name:"Platysma release",dose:"1–2 min",from:"Bernalea · Sep 17",
-   why:"The thin sheet of muscle at the front of your neck often tightens along with clenching and shoulder hiking.",
-   steps:["With clean hands, rest your fingertips lightly on the front and sides of your neck near the collarbone.","Glide the skin slowly upward toward your jaw with very light pressure. You're moving skin, not digging into muscle.","Pause on tight spots for 20–30 seconds until they soften.","Keep your jaw, lips and shoulders loose. Breathe in through your nose and out through your mouth."],
-   tip:"<b>Stay light.</b> Don't press on your throat or over the pulse at the side of your neck. Stop if you feel pain or dizziness.",
-   vids:[["Platysma release for cranky necks",YT("4A0LE72roPs")]],timer:90},
-  {id:"brushPM",name:"Tongue and palate brush",dose:"5 strokes",from:"Integrative Myo · Mar 16",
+   vids:[["Elastic hold",YT("8-cbbP9vCcc")],["Putting the Myo Munchee in",YT("HqV9QVRAL9U")]],timer:300},
+  {id:"carpetPM",name:"Tongue carpet, round 2",dose:"10 × 10-sec hold",from:"Bernalea · Sep 17",
+   why:"Second half of today's 20 reps.",
+   steps:["Same as the morning: tip on the bottom front teeth, press the tongue gently flat, hold 10 seconds, 10 times."],
+   vids:[],timer:10},
+  {id:"brushPM",name:"Tongue and palate brush",dose:"5 strokes each",from:"Integrative Myo · Mar 16",
    why:"Second round of the morning brush.",
    steps:["Same as the morning: 5 slow strokes on the roof of your mouth, then 5 on your tongue."],
    vids:[],timer:0},
-  {id:"carpetPM",name:"Tongue carpet, round 2",dose:"20 × 10-sec hold",from:"Bernalea · Sep 17",
-   why:"Second round of the morning carpet.",
-   steps:["Same as the morning: tip on the bottom front teeth, press the tongue flat, hold 10 seconds, 20 times."],
-   vids:[],timer:10}
+  {id:"platysma",name:"Platysma release",dose:"1 min",from:"Bernalea · Sep 17",
+   why:"The thin sheet of muscle at the front of your neck often tightens along with clenching and shoulder hiking.",
+   steps:["With clean hands, rest your fingertips lightly on the sides of your neck below the jaw.","Glide the skin slowly upward toward your jaw with very light pressure. You're moving skin, not digging into muscle.","Keep your jaw, lips and shoulders loose, and breathe slowly through your nose."],
+   tip:"<b>Stay light.</b> Keep off the front of your throat, the pulse at the side of your neck, and the hollow above your collarbone, where the nerves to your arm run.",
+   vids:[["Platysma release for cranky necks",YT("4A0LE72roPs")]],timer:60}
  ]}
 ];
 const ALL=EX.flatMap(s=>s.items);
