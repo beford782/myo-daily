@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Myo daily">
+<meta name="theme-color" content="#2d1b69">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Myo daily</title>
+<meta name="claude:search" content="A phone-friendly daily checklist of orofacial myofunctional exercises split into morning, during the day and evening. Each card has plain step-by-step instructions, a hold or session timer, a done button and links to demo videos. Similar to a home exercise program or habit tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#120c22);--ink:light-dark(#1b1430,#efeaf8);--muted:light-dark(#5e5675,#a9a1bf);
+--band:#2d1b69;--band-ink:#ffffff;--card:light-dark(#f5f2fc,#1c1432);--line:light-dark(#e2dcf0,#2f2550);
+--acc:#ff5a4e;--acc-ink:#ffffff;--done:light-dark(#1f8a4c,#4fd18a);--warn:light-dark(#9a4a00,#ffb46b);--warn-bg:light-dark(#fff1e3,#33210f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{background:var(--band);color:var(--band-ink);padding:28px 16px 22px}
+.wrap{max-width:720px;margin:0 auto}
+h1{font-size:clamp(32px,7vw,46px);line-height:1.05;margin:0 0 8px;font-weight:800}
+header p{margin:0;opacity:.88;max-width:60ch}
+.cue{margin-top:18px;background:rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;text-align:center;font-weight:700;font-size:14px}
+.cue span{display:block;font-size:12px;font-weight:500;opacity:.8}
+@media(max-width:480px){.cue{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.prog{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}
+.prog .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.prog b{font-size:15px}
+.bar{flex:1 1 160px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.cnt{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+main{padding:8px 16px 48px}
+h2{font-size:24px;margin:28px 0 4px;font-weight:800}
+.sub{color:var(--muted);margin:0 0 12px;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;display:flex;flex-direction:column;gap:10px}
+.card.on{border-color:var(--done)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+h3{margin:0;font-size:18px;line-height:1.3}
+.dose{font-size:14px;font-weight:700;color:var(--acc);white-space:nowrap}
+.from{font-size:13px;color:var(--muted)}
+.why{margin:0;font-size:15px}
+ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.tip{background:var(--warn-bg);color:var(--ink);border-radius:10px;padding:9px 12px;font-size:14px}
+.tip b{color:var(--warn)}
+.vids{display:flex;flex-wrap:wrap;gap:8px;font-size:14px}
+.vids a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);text-decoration:none;background:var(--bg)}
+.vids a::before{content:"";width:0;height:0;border-left:8px solid var(--acc);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.vid{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}.vid iframe{width:100%;height:100%;border:0;display:block}
+.vnote{font-size:12.5px;color:var(--muted);margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}
+.btn.go{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn.ok{background:var(--done);border-color:var(--done);color:#fff}
+.timer{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;min-width:4.5ch}
+.timer.run{color:var(--acc)}
+.wk{font-size:13px;color:var(--muted)}
+.panel{border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
+.panel ul{margin:8px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px;font-size:15px}
+footer{color:var(--muted);font-size:13px;margin-top:24px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Myo daily</h1>
+  <p>About 25 minutes a day, built from Bernalea's (Elite Myofunctional) and Emily and Catherine's (Integrative Myo) programs. The goal is a relaxed jaw, neck and shoulders.</p>
+  <div class="cue" aria-label="Resting posture">
+    <div>Tongue up<span>whole tongue on the palate</span></div>
+    <div>Lips closed<span>soft, not pressed</span></div>
+    <div>Nose breathing<span>slow, low, quiet</span></div>
+    <div>Teeth apart<span>2–3 mm gap</span></div>
+  </div>
+</div></header>
+
+<div class="prog"><div class="wrap">
+  <b id="day">Today</b>
+  <div class="bar"><i id="barfill"></i></div>
+  <span class="cnt" id="cnt">0 / 0</span>
+</div></div>
+
+<main><div class="wrap">
+  <section id="list"></section>
+
+  <section class="panel">
+    <h2 style="margin-top:0">Ask Elizabeth or your doctor first</h2>
+    <p class="sub">These were on Bernalea's list. Your MRI shows narrowing on the right at C5–C6, so get an OK before adding them back.</p>
+    <ul>
+      <li><b>Guppy pose</b> (neck hanging back off the bed edge): puts the neck in sustained extension.</li>
+      <li><b>Supermans / tummy time:</b> loads the neck extensors.</li>
+      <li><b>Foam roller lie-down:</b> probably gentle, but it's still positional load on the neck.</li>
+      <li><b>Wim Hof breathing:</b> forceful breathing with breath holds.</li>
+      <li><b>Under-neck massage</b> (Catherine, May 29): likely fine if gentle. Check before making it daily.</li>
+    </ul>
+  </section>
+  <section class="panel">
+    <h2 style="margin-top:0">Left out on purpose</h2>
+    <p class="sub" style="margin:0">K sounds, pencil push-ups and clock eye movements. They target speech and eye coordination, not your clenching, jaw or neck tension.</p>
+  </section>
+  <footer>Your checkmarks are saved on this device only. The first video plays here; other links open YouTube. They aren't from your therapists, so their doses and cues come first. Stop any exercise that brings on tingling, dizziness or sharp pain.</footer>
+</div></main>
+
+<script>
+{
+const YT=id=>"https://www.youtube.com/watch?v="+id;
+const YS=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+const EX=[
+ {sec:"Morning",sub:"About 8 minutes, before your day speeds up.",items:[
+  {id:"hum",name:"Belly breathing with a hum",dose:"10–12 breaths",from:"Integrative Myo · Mar 16",
+   why:"Turns down tension before you start. The hum lengthens the exhale and tells your neck muscles they can let go.",
+   steps:["Lie on your back or sit tall. One hand on your chest, one on your belly.","Tongue up, lips closed. Breathe in slowly through your nose so the belly hand rises and the chest hand barely moves.","Exhale through your nose while humming with your lips closed, slow and steady, until you run out of air without pushing.","Let the next breath come in on its own. Shoulders stay heavy the whole time."],
+   tip:"If your shoulders rise as you breathe in, make the breath smaller.",
+   vids:[["Humming with exhalation",YT("UK-9ItW5g4s")],["Diaphragmatic breathing",YT("t8ESdFZCURY")]],timer:0},
+  {id:"brushAM",name:"Tongue and palate brush",dose:"5 strokes",from:"Integrative Myo · Mar 16",
+   why:"Wakes up sensation on your tongue and the roof of your mouth, so your tongue can find its resting spot more easily.",
+   steps:["Use a soft, clean toothbrush.","Brush the roof of your mouth from just behind your front teeth back toward the soft palate, 5 slow strokes.","Brush the top of your tongue from back to front, 5 strokes, staying gentle near the back."],
+   vids:[["Search: myofunctional palate brushing",YS("myofunctional therapy palate tongue brushing sensory")]],timer:0},
+  {id:"click",name:"Slow clicks (suction and drop)",dose:"1 minute",from:"Bernalea · Aug 27",
+   why:"Trains the whole tongue, not just the tip, to lift and stay flat on the palate. That's the posture that relaxed your neck on 12/20.",
+   steps:["Sit tall, both feet on the floor, shoulders relaxed. Look in a mirror.","Put the tip at the spot (just behind your top front teeth), then suck the whole tongue up flat against the roof of your mouth.","Hold the suction 3–5 seconds. You should see the strip under your tongue stretch.","Open your mouth and let it drop with a loud, slow click. Repeat for the full minute.","Bernalea had you do these with the bite block on the side. Use it if you have it."],
+   tip:"<b>Keep your neck out of it.</b> If your chin juts or your shoulders lift, slow down.",
+   vids:[["Tongue clicks",YT("Ju_vNAziS78")],["Click and stick (short)",YT("mspwJiFxP8E")]],timer:60},
+  {id:"carpet",name:"Tongue carpet",dose:"20 × 10-sec hold",from:"Bernalea · Sep 17",
+   why:"The opposite move to the clicks: it teaches the tongue to flatten and relax on purpose. It stretches the underside and helps with a pulled-back resting tongue.",
+   steps:["Put the tip of your tongue against the inside of your bottom front teeth.","Press the underside of your tongue flat against the floor of your mouth, like laying a carpet.","Hold 10 seconds with your jaw relaxed, then release. Repeat 20 times.","Do this round in the morning and again in the evening."],
+   vids:[["Search: tongue carpet exercise",YS("myofunctional tongue carpet exercise")]],timer:10}
+ ]},
+ {sec:"During the day",sub:"Short bursts. Pair them with things you already do.",items:[
+  {id:"rest",name:"Resting posture check",dose:"Every time you notice",from:"Your 12/20 self-test · both therapists",
+   why:"This is the cheapest win on the list. Tongue up, lips closed and nose breathing noticeably relaxed your traps and neck.",
+   steps:["Notice your right shoulder creeping up, or your teeth touching.","Reset: whole tongue up on the palate, lips softly closed, teeth 2–3 mm apart.","Take 3 slow nose breaths into your belly and let your shoulders drop.","Tap Done once you've done at least one deliberate check today."],
+   tip:"A cue helps: every time you unlock your phone, sit at a red light, or finish a call.",
+   vids:[["What is proper tongue posture",YT("auwcOsK6808")],["Tongue to spot (short)",YT("4K4iv32ZaRA")]],timer:0},
+  {id:"smile",name:"Single-sided smiles",dose:"2 min",from:"Bernalea · Oct 8",
+   why:"Your evaluation found an overworked right masseter and facial asymmetry. This trains the midface on each side to work on its own, without the neck.",
+   steps:["Start with your face relaxed in front of a mirror.","Lift one cheek as if smiling with only that side of your face. The smile line should go up toward your eye, not down.","Hold 3–10 seconds, relax, then switch sides.","Keep going until the timer ends. Smile with the cheek, not the neck: your neck cords shouldn't pop out."],
+   vids:[["Search: single-sided smile exercise",YS("single sided smile exercise myofunctional facial asymmetry")]],timer:120},
+  {id:"puff",name:"Cheek puffs (air trap)",dose:"5 × 10 sec",from:"Bernalea · Sep 17",
+   why:"Builds lip seal and cheek tone so your mouth stays closed at rest without effort.",
+   steps:["Close your lips gently.","Puff air into your mouth so both cheeks and lips fill out.","Hold for a count of 10 while breathing through your nose. Relax. Repeat 5 times.","Do another round later in the day."],
+   vids:[["Cheek puffs exercise",YT("jhtu59OGrvQ")]],timer:10}
+ ]},
+ {sec:"Evening",sub:"About 15 minutes. Easiest paired with TV.",items:[
+  {id:"elastic",name:"Elastic hold or Munchee",dose:"10–15 min",from:"Bernalea · Oct 8 · Integrative Myo · Apr 29",
+   why:"Long, easy practice of the resting posture so it becomes automatic.",
+   steps:["<b>Elastic:</b> put a small orthodontic elastic on the tip of your tongue and lift it to the spot behind your top front teeth. Hold it there.","Let your teeth rest lightly together (or 2–3 mm apart, as Bernalea cued on Sep 17), close your lips, and breathe through your nose.","<b>Or the Munchee:</b> put it in with your tongue tip on the tab, lips closed, nose breathing.","Optional: add mouth tape over closed lips (Catherine's suggestion), or try 4-7-8 breathing with the Munchee."],
+   tip:"If the elastic falls, your tongue tip dropped. Reset it and keep going.",
+   vids:[["Elastic hold",YT("8-cbbP9vCcc")],["Putting the Myo Munchee in",YT("HqV9QVRAL9U")],["How to use a Myo Munchee",YT("s6Y7DpYX0b0")]],timer:600},
+  {id:"platysma",name:"Platysma release",dose:"1–2 min",from:"Bernalea · Sep 17",
+   why:"The thin sheet of muscle at the front of your neck often tightens along with clenching and shoulder hiking.",
+   steps:["With clean hands, rest your fingertips lightly on the front and sides of your neck near the collarbone.","Glide the skin slowly upward toward your jaw with very light pressure. You're moving skin, not digging into muscle.","Pause on tight spots for 20–30 seconds until they soften.","Keep your jaw, lips and shoulders loose. Breathe in through your nose and out through your mouth."],
+   tip:"<b>Stay light.</b> Don't press on your throat or over the pulse at the side of your neck. Stop if you feel pain or dizziness.",
+   vids:[["Platysma release for cranky necks",YT("4A0LE72roPs")]],timer:90},
+  {id:"brushPM",name:"Tongue and palate brush",dose:"5 strokes",from:"Integrative Myo · Mar 16",
+   why:"Second round of the morning brush.",
+   steps:["Same as the morning: 5 slow strokes on the roof of your mouth, then 5 on your tongue."],
+   vids:[],timer:0},
+  {id:"carpetPM",name:"Tongue carpet, round 2",dose:"20 × 10-sec hold",from:"Bernalea · Sep 17",
+   why:"Second round of the morning carpet.",
+   steps:["Same as the morning: tip on the bottom front teeth, press the tongue flat, hold 10 seconds, 20 times."],
+   vids:[],timer:10}
+ ]}
+];
+const ALL=EX.flatMap(s=>s.items);
+const KEY="myo-daily-v1";
+let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+st.done=st.done||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const dk=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=dk(new Date());
+const isDone=id=>!!(st.done[today]&&st.done[today][id]);
+const week=id=>{let n=0;for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);const k=dk(d);if(st.done[k]&&st.done[k][id])n++}return n};
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const list=document.getElementById("list");
+function render(){
+  list.innerHTML=EX.map(s=>`<h2>${s.sec}</h2><p class="sub">${s.sub}</p>`+s.items.map(x=>{const on=isDone(x.id);return `
+  <article class="card${on?" on":""}">
+    <div class="top"><div><h3>${x.name}</h3><div class="from">${x.from}</div></div><span class="dose">${x.dose}</span></div>
+    <p class="why">${x.why}</p>
+    <ol>${x.steps.map(t=>`<li>${t}</li>`).join("")}</ol>
+    ${x.tip?`<div class="tip">${x.tip}</div>`:""}
+    ${(x.vids.find(v=>v[1].includes("watch?v="))||[])[1]?`<div class="vid"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${x.vids.find(v=>v[1].includes("watch?v="))[1].split("v=")[1]}?rel=0&playsinline=1" title="Demo video" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`:""}
+    ${x.vids.length?`<div class="vids">${x.vids.map(v=>`<a href="${v[1]}" target="_blank" rel="noopener">${v[0]}</a>`).join("")}</div>`:""}
+    <div class="row">
+      ${x.timer?`<span class="timer" id="t-${x.id}">${fmt(x.timer)}</span><button class="btn" data-t="${x.id}">Start ${x.timer>=60?fmt(x.timer)+" timer":x.timer+"-sec hold"}</button>`:""}
+      <button class="btn ${on?"ok":"go"}" data-d="${x.id}">${on?"Done today ✓":"Mark done"}</button>
+      <span class="wk">${week(x.id)} of last 7 days</span>
+    </div>
+  </article>`}).join("")).join("");
+  const n=ALL.filter(x=>isDone(x.id)).length;
+  document.getElementById("cnt").textContent=`${n} / ${ALL.length} done`;
+  document.getElementById("barfill").style.width=(n/ALL.length*100)+"%";
+  document.getElementById("day").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"});
+}
+let actx=null;const timers={};
+function beep(){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=740;g.gain.value=.15;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.3)}catch(e){}try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
+list.addEventListener("click",e=>{
+  const d=e.target.closest("[data-d]");
+  if(d){const id=d.dataset.d;st.done[today]=st.done[today]||{};st.done[today][id]=!st.done[today][id];save();
+    Object.keys(timers).forEach(k=>{clearInterval(timers[k]);delete timers[k]});render();return}
+  const t=e.target.closest("[data-t]");
+  if(t){const id=t.dataset.t,x=ALL.find(a=>a.id===id);
+    try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(_){}
+    const el=document.getElementById("t-"+id);
+    if(timers[id]){clearInterval(timers[id]);delete timers[id];el.textContent=fmt(x.timer);el.classList.remove("run");t.textContent="Start again";return}
+    const end=Date.now()+x.timer*1000;t.textContent="Stop";el.classList.add("run");
+    timers[id]=setInterval(()=>{const left=Math.max(0,Math.round((end-Date.now())/1000));el.textContent=fmt(left);
+      if(left<=0){clearInterval(timers[id]);delete timers[id];beep();el.textContent="Done";el.classList.remove("run");t.textContent="Start again"}},250);
+  }
+});
+addEventListener("claude:export",e=>e.detail.setRows("#list",ALL.map(x=>({Exercise:x.name,Dose:x.dose,From:x.from,Steps:x.steps.join(" ").replace(/<[^>]+>/g,""),Videos:x.vids.map(v=>v[0]+": "+v[1]).join(" | "),"Done today":isDone(x.id)?"yes":"no"}))));
+render();
+}
+</script>
+</body>
+</html>
