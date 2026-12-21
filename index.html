@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#2d1b69">
 <link rel="apple-touch-icon" href="icon.png">
 <title>Myo daily</title>
-<meta name="claude:search" content="A phone-friendly daily checklist of orofacial myofunctional exercises split into morning, during the day and evening. Each card has plain step-by-step instructions, a hold or session timer, a done button and links to demo videos. Similar to a home exercise program or habit tracker.">
+<meta name="claude:search" content="A phone-friendly daily checklist of orofacial myofunctional exercises split into morning, during the day and evening. It opens with an SOS breathing reset with a paced-breathing timer. Each card has plain step-by-step instructions, a hold or session timer, a done button and links to demo videos. Similar to a home exercise program or habit tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap">
@@ -61,6 +61,17 @@ ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:4px;font-s
 .timer{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;min-width:4.5ch}
 .timer.run{color:var(--acc)}
 .wk{font-size:13px;color:var(--muted)}
+.sos{margin-top:16px;border:2px solid var(--acc);border-radius:16px;overflow:hidden}
+.sos summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:800;font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:44px}
+.sos summary::-webkit-details-marker{display:none}
+.sos summary span{font-size:14px;font-weight:600;color:var(--muted)}
+.sos .in{padding:0 16px 16px;display:flex;flex-direction:column;gap:12px}
+.er{background:light-dark(#fde8e7,#3a1715);border-radius:10px;padding:10px 12px;font-size:14px}
+.er b{color:light-dark(#b3261e,#ff8a80)}
+.pace{display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 0}
+.orb{width:140px;height:140px;border-radius:50%;background:var(--band);color:#fff;display:grid;place-items:center;text-align:center;font-weight:800;font-size:18px;transform:scale(.7);transition:transform 4s ease-in-out}
+.orb small{display:block;font-size:13px;font-weight:600;opacity:.85}
+@media (prefers-reduced-motion:reduce){.orb{transition:none}}
 .panel{border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
 .panel ul{margin:8px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px;font-size:15px}
 footer{color:var(--muted);font-size:13px;margin-top:24px}
@@ -86,6 +97,25 @@ footer{color:var(--muted);font-size:13px;margin-top:24px}
 </div></div>
 
 <main><div class="wrap">
+  <details class="sos" id="sos">
+    <summary>SOS reset: tight and short of breath <span>2 min ▾</span></summary>
+    <div class="in">
+      <div class="er"><b>Call 911</b> if it comes with chest pain or pressure, pain into your arm, jaw or back, sweating, nausea, lightheadedness or fainting, a racing or irregular heartbeat, or if it's new, sudden or getting worse. Tell your doctor about these episodes either way.</div>
+      <ol>
+        <li><b>Stop chasing a big breath.</b> Smaller and slower helps more than gulping.</li>
+        <li><b>Unload your arms:</b> forearms on a table or your thighs, or lie on your back with your feet up on a chair.</li>
+        <li><b>Set your mouth:</b> lips closed, teeth apart, tongue lightly up, jaw soft.</li>
+        <li><b>Breathe out first</b> with the pacer: a long nasal exhale or quiet hum, ribs dropping down and in. Then let the inhale come in through your nose into your belly and side ribs.</li>
+        <li><b>After 8 breaths,</b> let your collarbones go wide and armpits heavy. Don't push your shoulders down.</li>
+        <li><b>Still tight?</b> Rest a hand just below your collarbone and keep it still as you breathe, or lie on your left side hugging a pillow with your right arm.</li>
+      </ol>
+      <div class="pace">
+        <div class="orb" id="orb">Ready<small>8 breaths · out 7 s, in 4 s</small></div>
+        <button class="btn go" id="paceBtn" type="button">Start breathing pacer</button>
+      </div>
+      <div class="tip"><b>Skip during an episode:</b> hard neck stretching, Wim Hof-style breathing, forcing deep breaths. If it keeps happening at the same times (desk, driving, waking), jot it down for Elizabeth and your sleep doctor.</div>
+    </div>
+  </details>
   <section id="list"></section>
 
   <section class="panel">
@@ -226,6 +256,18 @@ list.addEventListener("click",e=>{
   }
 });
 addEventListener("claude:export",e=>e.detail.setRows("#list",ALL.map(x=>({Exercise:x.name,Dose:x.dose,From:x.from,Steps:x.steps.join(" ").replace(/<[^>]+>/g,""),Videos:x.vids.map(v=>v[0]+": "+v[1]).join(" | "),"Done today":isDone(x.id)?"yes":"no"}))));
+
+const orb=document.getElementById("orb"),pb=document.getElementById("paceBtn");let pt=null;
+function stopPace(msg){clearTimeout(pt);pt=null;orb.style.transform="scale(.7)";orb.innerHTML=msg;pb.textContent="Start breathing pacer"}
+pb.addEventListener("click",()=>{
+  if(pt){stopPace('Ready<small>8 breaths · out 7 s, in 4 s</small>');return}
+  try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(_){}
+  pb.textContent="Stop";let n=0;
+  const step=()=>{ if(n>=8){beep();stopPace('Done<small>let your collarbones go wide</small>');return}
+    n++;orb.style.transitionDuration="7s";orb.style.transform="scale(.7)";orb.innerHTML=`Breathe out<small>slow hum · ${n} of 8</small>`;
+    pt=setTimeout(()=>{orb.style.transitionDuration="4s";orb.style.transform="scale(1)";orb.innerHTML=`Breathe in<small>nose, belly and side ribs</small>`;pt=setTimeout(step,4000)},7000)};
+  orb.style.transform="scale(1)";step();
+});
 render();
 }
 </script>
